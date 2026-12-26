@@ -15,7 +15,7 @@ Two rows of dice match like that once in 9^20 = 12,157,665,459,056,928,801 tries
 
 It wasn't the only one. Of the 18 full answers we have from Grok, 4 are digit for digit ones that another company's AI gave us too: gpt-oss 20B once, Gemma 4 once and Qwen3.5 9B twice. `count.py` lists them.
 
-gpt-oss said it in [this public run](https://github.com/ChannelMinusOne/random/actions/runs/51911514229/job/160497693963), seed 2, near the end of the log. Grok's answer came from a chat in X, 38 minutes earlier. We have a screenshot of it, and you can ask it yourself.
+gpt-oss said it in [this public run](https://github.com/ChannelMinusOne/random/actions/runs/51911514229/job/160497693963), seed 2, near the end of the log. Grok's answer came from a chat in X, about 20 minutes earlier. We have a screenshot of it, and you can ask it yourself.
 
 ## The question
 
