@@ -35,10 +35,10 @@ function ball(n) {
   return svg;
 }
 
-/** Two balls, one above the other: digit t of both answers. */
-function pair(a, b) {
+/** Balls one above the other: digit t of every answer. */
+function pair(...digits) {
   const i = make("i");
-  i.append(ball(a), ball(b));
+  i.append(...digits.map(ball));
   return i;
 }
 
@@ -100,12 +100,12 @@ for (const name of Object.keys(WHO)) {
   $("who").append(label);
 }
 const SAME = "37194285639174285639", row = make("div", "", "pairs"), names = make("p");
-for (const [where, name] of [["Top", "Grok"], ["Bottom", "gpt-oss 20B by OpenAI"]]) {
+for (const [where, name] of [["Top", "Grok"], ["Middle", "gpt-oss 20B by OpenAI"], ["Bottom", "Qwen3.5 9B by Alibaba"]]) {
   const line = make("span", `${where}: `);
   line.append(make("b", name));
   names.append(line);
 }
-row.append(...[...SAME].map(d => pair(d, d)));
+row.append(...[...SAME].map(d => pair(d, d, d)));
 $("pair").append(names, row);
 
 $("go").addEventListener("click", go);
@@ -120,7 +120,7 @@ $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(last); $("note").textContent = "Copied."; } catch { $("note").textContent = last; }
 });
 
-const loaded = fetch("answers.json?2").then(r => r.json()).then(all => {
+const loaded = fetch("answers.json?3").then(r => r.json()).then(all => {
   models = all;
   $("models").textContent = models.length;
   $("total").textContent = models.reduce((n, m) => n + m.said.length, 0).toLocaleString("en-US");
