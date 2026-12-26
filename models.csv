@@ -1,0 +1,15 @@
+file,name,by
+grok.csv,Grok,xAI
+gpt-oss-20b.csv,gpt-oss 20B,OpenAI
+claude-fable-5-2.csv,Fable 5.2,Anthropic
+claude-opus-5-6.csv,Opus 5.6,Anthropic
+claude-sonnet-5-6.csv,Sonnet 5.6,Anthropic
+claude-haiku-5-5.csv,Haiku 5.5,Anthropic
+gemma-4-26b.csv,Gemma 4 26B,Google
+gemma-4-12b.csv,Gemma 4 12B,Google
+gemma-4-e4b.csv,Gemma 4 E4B,Google
+llama-3.1-8b.csv,Llama 3.1 8B,Meta
+qwen3.5-9b.csv,Qwen3.5 9B,Alibaba
+qwen3.5-4b.csv,Qwen3.5 4B,Alibaba
+phi-4-mini.csv,Phi-4 mini,Microsoft
+smollm3-3b.csv,SmolLM3 3B,Hugging Face

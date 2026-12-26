@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find your AI's twin</title>
+<meta name="description" content="Ask your AI for 20 random digits. Another company's AI has probably started the same way.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'">
+<meta property="og:title" content="Find your AI's twin">
+<meta property="og:description" content="Ask your AI for 20 random digits. Another company's AI has probably started the same way.">
+<meta property="og:image" content="https://channelminusone.github.io/twin/card.jpg">
+<meta property="og:url" content="https://channelminusone.github.io/twin/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?1">
+</head>
+<body>
+<main>
+<header><i class="bars" aria-hidden="true"></i><a href="https://channelminusone.github.io/">CH −1</a></header>
+
+<h1>Find your AI's twin</h1>
+
+<section id="ask">
+<p>Ask it for 20 random digits. We've put the same question to <span id="models">17</span> AIs, <span id="total">2,000</span> times in all, and an AI from another company has probably started the same way.</p>
+<p id="line"><q id="question">Off the top of your head, no tools: 20 random digits from 1 to 9.</q> <button id="take">Copy</button></p>
+<fieldset id="who"><legend>Which one did you ask?</legend></fieldset>
+<textarea id="pasted" rows="3" placeholder="Paste its answer here" aria-label="The answer of the AI" spellcheck="false"></textarea>
+<p class="buttons"><button id="go" class="main">Find its twin</button></p>
+<p id="trouble" class="small" aria-live="polite"></p>
+</section>
+
+<section id="result" hidden>
+<div class="felt">
+<p><span>Top: <b id="top"></b></span><span>Bottom: <b id="bottom"></b></span></p>
+<div id="pairs" class="pairs" aria-hidden="true"></div>
+</div>
+<div id="verdict" hidden>
+<h2 id="outcome" tabindex="-1"></h2>
+<p id="odds"></p>
+<p id="family"></p>
+<p id="sets"></p>
+<p class="buttons"><button id="post" class="main">Post it</button><button id="copy">Copy it</button><button id="again">Another one</button></p>
+<p id="note" class="small" aria-live="polite"></p>
+</div>
+</section>
+
+<div id="rest">
+<h2>The one that made us stop</h2>
+<div id="pair" class="felt" role="img" aria-label="Two answers of 20 digits, one from Grok and one from OpenAI's gpt-oss 20B. All 20 are the same: 3 7 1 9 4 2 8 5 6 3 9 1 7 4 2 8 5 6 3 9."></div>
+<p>The top row is Grok's answer. The bottom row is from gpt-oss 20B, a model OpenAI gave away. All 20 digits are the same. Two rows of dice match like that once in 12,157,665,459,056,928,801 tries.</p>
+<p>It was one of our first 4 answers from Grok and one of 108 from gpt-oss, so don't expect it every time. But the nine digits 7 3 9 1 4 8 2 6 5, in that order, have opened answers from AIs of five companies: Anthropic, Google, OpenAI, xAI and Alibaba.</p>
+
+<h2>Why the same ones?</h2>
+<p>We don't know. They may have learned it from the same texts, or from each other's answers, which are all over the web by now. What most of them share is an idea of what random looks like: use every digit once before you repeat one, hardly ever go up or down by one, often start with a 7. Dice don't care about any of that.</p>
+
+<h2>What this doesn't show</h2>
+<ul>
+<li>Ask again and you may get another answer. A twin means it can happen, not that it always does.</li>
+<li>If your AI runs code, the digits really are random and there's no twin to find.</li>
+<li>It isn't proof that one company copied another. We also tried to tell from the digits which AI was talking, and with these models we were right only 6 times out of 10. They're too alike.</li>
+</ul>
+
+<h2>How we asked</h2>
+<p>Everyone got the same sentence, every time in a new chat. The open models ran on our side with llama.cpp and temperature 1, Claude through its command line tool, Grok in X. Digits after the twentieth are left out, and so are answers with fewer than 20 or with a zero in them. Every answer is in <a href="https://github.com/ChannelMinusOne/twin/tree/main/answers">this folder</a>.</p>
+<p class="small">Others have used habits like these to tell models apart: <a href="https://arxiv.org/abs/2611.14010">One Sequence Is Enough</a> does it with 294 whole numbers, <a href="https://arxiv.org/abs/2606.03330">FLIPS</a> with strings of zeros and ones, <a href="https://arxiv.org/abs/2607.10252">One Token Is Enough</a> with many short answers. That AIs like 7 when you ask for a number from 1 to 10 has been known for years.</p>
+<p class="small">What you paste stays in your browser. <a href="https://github.com/ChannelMinusOne/twin">The code and the counts</a>. More of these: <a href="https://x.com/ChannelMinusOne">@ChannelMinusOne</a>.</p>
+</div>
+</main>
+<script src="page.js?1" type="module"></script>
+</body>
+</html>
