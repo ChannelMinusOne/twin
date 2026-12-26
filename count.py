@@ -21,11 +21,15 @@ print(f"{len(models)} models from {len({m['by'] for m in models})} companies, {l
 
 share = lambda m, test: f"{100 * sum(map(test, m['said'])) / len(m['said']):4.0f}%"
 steps = lambda m, test: f"{100 * sum(test(abs(int(a) - int(b))) for d in m['said'] for a, b in zip(d, d[1:])) / (19 * len(m['said'])):5.1f}%"
-print(f"{'':24} answers  739148265  starts with 7  first nine differ  next nine too  up or down by one  same twice")
+heard = {}
+for m, d in answers:
+    heard.setdefault(d, set()).add(m["by"])
+twins = lambda m: sum(len(heard[d] - {m["by"]}) > 0 for d in m["said"])
+print(f"{'':24} answers  all 20 also said by another company's  739148265  starts with 7  first nine differ  next nine too  up or down by one  same twice")
 for m in models:
-    print(f"{m['name']:24} {len(m['said']):7d} {sum(d.startswith('739148265') for d in m['said']):10d} {share(m, lambda d: d[0] == '7'):>14} {share(m, lambda d: len(set(d[:9])) == 9):>18} "
+    print(f"{m['name']:24} {len(m['said']):7d} {twins(m):40d} {sum(d.startswith('739148265') for d in m['said']):10d} {share(m, lambda d: d[0] == '7'):>14} {share(m, lambda d: len(set(d[:9])) == 9):>18} "
           f"{share(m, lambda d: len(set(d[:9])) == 9 == len(set(d[9:18]))):>14} {steps(m, lambda s: s == 1):>18} {steps(m, lambda s: s == 0):>11}")
-print(f"{'real dice':24} {'':7} {'':10} {'11%':>14} {'0.09%':>18} {'0.00009%':>14} {'19.8%':>18} {'11.1%':>11}   nine different: once in {SETS:,.0f}, twice in a row: once in {SETS ** 2:,.0f}\n")
+print(f"{'real dice':24} {'':7} {'':40} {'':10} {'11%':>14} {'0.09%':>18} {'0.00009%':>14} {'19.8%':>18} {'11.1%':>11}   nine different: once in {SETS:,.0f}, twice in a row: once in {SETS ** 2:,.0f}\n")
 
 best, same = {}, []
 for i, (m, a) in enumerate(answers):

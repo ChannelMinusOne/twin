@@ -11,5 +11,6 @@ gemma-4-e4b.csv,Gemma 4 E4B,Google
 llama-3.1-8b.csv,Llama 3.1 8B,Meta
 qwen3.5-9b.csv,Qwen3.5 9B,Alibaba
 qwen3.5-4b.csv,Qwen3.5 4B,Alibaba
+lfm2.5-24b.csv,LFM2.5 24B,Liquid AI
 phi-4-mini.csv,Phi-4 mini,Microsoft
 smollm3-3b.csv,SmolLM3 3B,Hugging Face

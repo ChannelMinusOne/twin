@@ -1,5 +1,5 @@
 // What you paste stays on this page.
-import { find, twin, family, sets, say } from "./twin.js?1";
+import { find, twin, family, sets, say } from "./twin.js?2";
 
 const $ = id => document.getElementById(id);
 const make = (tag, text = "", cls = "") => Object.assign(document.createElement(tag), { textContent: text, className: cls });
@@ -120,7 +120,7 @@ $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(last); $("note").textContent = "Copied."; } catch { $("note").textContent = last; }
 });
 
-const loaded = fetch("answers.json?1").then(r => r.json()).then(all => {
+const loaded = fetch("answers.json?2").then(r => r.json()).then(all => {
   models = all;
   $("models").textContent = models.length;
   $("total").textContent = models.reduce((n, m) => n + m.said.length, 0).toLocaleString("en-US");
